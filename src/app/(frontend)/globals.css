@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light & Elegant Real Estate Theme */
+    --background: 0 0% 100%;
+    --foreground: 218 44% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 218 44% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 44% 15%;
+
+    --primary: 39 52% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 20% 96%;
+    --secondary-foreground: 218 44% 15%;
+
+    --muted: 220 15% 94%;
+    --muted-foreground: 218 20% 45%;
+
+    --accent: 39 52% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 39 52% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --gold: 39 52% 50%;
+    --gold-light: 39 55% 65%;
+    --gold-dark: 39 50% 40%;
+    --navy: 218 44% 18%;
+    --navy-light: 218 35% 25%;
+    --navy-dark: 218 50% 12%;
+
+    --sidebar-background: 218 44% 15%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 39 52% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 218 44% 22%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 218 30% 25%;
+    --sidebar-ring: 39 52% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Cairo', sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* RTL Support */
+  [dir="rtl"] {
+    text-align: right;
+  }
+
+  [dir="ltr"] {
+    text-align: left;
+  }
+}
+
+@layer components {
+  .gold-gradient {
+    background: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--gold-light)) 50%, hsl(var(--gold)) 100%);
+  }
+
+  .navy-gradient {
+    background: linear-gradient(180deg, hsl(var(--navy)) 0%, hsl(var(--navy-dark)) 100%);
+  }
+
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+
+  .bg-navy {
+    background-color: hsl(var(--navy));
+  }
+
+  .bg-navy-light {
+    background-color: hsl(var(--navy-light));
+  }
+
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+
+  .hover-gold-glow:hover {
+    box-shadow: 0 0 20px hsl(var(--gold) / 0.2);
+  }
+
+  .property-card-shadow {
+    box-shadow: 0 4px 20px hsl(218 44% 15% / 0.08);
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 px-4 md:px-8;
+  }
+
+  /* Light section backgrounds */
+  .section-light {
+    @apply bg-white;
+  }
+
+  .section-alt {
+    @apply bg-secondary;
+  }
+
+  .section-navy {
+    background-color: hsl(var(--navy));
+    color: white;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .gold-underline {
+    position: relative;
+  }
+
+  .gold-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: hsl(var(--gold));
+  }
+
+  [dir="rtl"] .gold-underline::after {
+    left: auto;
+    right: 0;
+  }
+}
+
+#payload-admin-bar {
+    gap: 16px;
+}

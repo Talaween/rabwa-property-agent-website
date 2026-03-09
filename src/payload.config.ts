@@ -1,0 +1,118 @@
+import { mongooseAdapter } from '@payloadcms/db-mongodb'
+import sharp from 'sharp'
+import path from 'path'
+import { buildConfig, PayloadRequest } from 'payload'
+import { fileURLToPath } from 'url'
+import {
+  FixedToolbarFeature,
+  lexicalEditor,
+  EXPERIMENTAL_TableFeature,
+} from '@payloadcms/richtext-lexical'
+import { Categories } from './collections/Categories'
+import { Media } from './collections/Media'
+import { Pages } from './collections/Pages'
+import { Posts } from './collections/Posts'
+import { Users } from './collections/Users'
+import { Footer } from './Footer/config'
+import { Header } from './Header/config'
+import { plugins } from './plugins'
+import { getServerSideURL } from './utilities/getURL'
+import { Properties } from './collections/properties'
+import { Inquiries } from './collections/inquiries'
+import { Contacts } from './collections/contacts'
+import { Subscribers } from './collections/subscribers'
+
+const filename = fileURLToPath(import.meta.url)
+const dirname = path.dirname(filename)
+
+export default buildConfig({
+  admin: {
+    components: {
+      graphics: {
+        Logo: '@/components/Logo/Logo.tsx',
+      },
+    },
+    importMap: {
+      baseDir: path.resolve(dirname),
+    },
+    meta: {
+      title: 'ربوة عمّان للعقارات',
+      icons: [
+        {
+          rel: 'icon',
+          type: 'image/icon',
+          url: `/favicon.ico`,
+        },
+      ],
+    },
+    user: Users.slug,
+    suppressHydrationWarning: true,
+    livePreview: {
+      breakpoints: [
+        {
+          label: 'Mobile',
+          name: 'mobile',
+          width: 375,
+          height: 667,
+        },
+        {
+          label: 'Tablet',
+          name: 'tablet',
+          width: 768,
+          height: 1024,
+        },
+        {
+          label: 'Desktop',
+          name: 'desktop',
+          width: 1440,
+          height: 900,
+        },
+      ],
+    },
+  },
+  // This config helps us configure global or default features that the other editors can inherit
+  editor: lexicalEditor({
+    features: ({ defaultFeatures }) => [
+      ...defaultFeatures,
+      FixedToolbarFeature({ applyToFocusedEditor: true }),
+      EXPERIMENTAL_TableFeature(),
+    ],
+  }),
+  db: mongooseAdapter({
+    url: process.env.DATABASE_URI || '',
+  }),
+  collections: [
+    Pages,
+    Posts,
+    Media,
+    Categories,
+    Users,
+    Properties,
+    Inquiries,
+    Contacts,
+    Subscribers,
+  ],
+  cors: [getServerSideURL()].filter(Boolean),
+  globals: [Header, Footer],
+  plugins,
+  secret: process.env.PAYLOAD_SECRET,
+  sharp,
+  typescript: {
+    outputFile: path.resolve(dirname, 'payload-types.ts'),
+  },
+  jobs: {
+    access: {
+      run: ({ req }: { req: PayloadRequest }): boolean => {
+        // Allow logged in users to execute this endpoint (default)
+        if (req.user) return true
+
+        // If there is no logged in user, then check
+        // for the Vercel Cron secret to be present as an
+        // Authorization header:
+        const authHeader = req.headers.get('authorization')
+        return authHeader === `Bearer ${process.env.CRON_SECRET}`
+      },
+    },
+    tasks: [],
+  },
+})
